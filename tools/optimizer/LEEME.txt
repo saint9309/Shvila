@@ -1,0 +1,95 @@
+AI CONTEXT OPTIMIZER 2.0 | Windows
+==================================
+
+INICIO RAPIDO
+1. Extrae el ZIP completo a una carpeta propia (no lo ejecutes desde el ZIP).
+2. Doble clic en Abrir_AI_Context_Optimizer.bat, sin ejecutar como administrador.
+3. Reutiliza tu Python y MarkItDown existentes; instala dependencias faltantes
+   de Pillow, PyMuPDF, tkinterdnd2 y tiktoken. La primera vez necesita Internet.
+4. Configura las opciones antes de arrastrar archivos/carpetas: el lote empieza
+   automaticamente. Tambien podes usar los botones de seleccion.
+5. Al terminar, usa Abrir salida, Abrir informe o selecciona una fila para abrir
+   su resultado. Doble clic en una fila muestra avisos y errores.
+
+DESTINO Y CONSERVACION
+Se crea AI_Context en la primera carpeta elegida o junto al primer archivo.
+Cambiar destino permite indicar otra carpeta base; se crea AI_Context dentro.
+Cada original genera su propio grupo de salida bajo archivos/, con nombre y
+huella de origen/contenido/configuracion. Se agrupan las rutas relativas en
+nombres cortos para evitar problemas de longitud de rutas en Windows.
+Los originales no se modifican. Si cambian, se genera una salida nueva.
+Se reutilizan resultados validos (se verifica SHA-256 de las salidas). No se
+sobrescriben resultados anteriores. Los duplicados exactos de la misma extension
+se omiten dentro del lote si la opcion esta activa. La app no elimina archivos.
+Las carpetas generadas AI_Context y Markdown se omiten durante el recorrido
+recursivo para no procesar salidas otra vez; Markdown puede elegirse directamente.
+
+SALIDAS
+- contenido.md: texto de documentos u OCR; conserva el texto completo extraido.
+- imagen.webp: imagen optimizada, sin EXIF original.
+- fragmentos/: partes alternativas si se activa el fraccionamiento; sin solape.
+- resultado.json: estadisticas, huellas y avisos para reutilizar el procesamiento.
+- informes/<fecha>/indice.md e informe.csv: inventario y estadisticas de cada lote.
+- seleccion.md: si escribis palabras separadas por comas, extrae las lineas
+  coincidentes (y una anterior/posterior) de todos los Markdown. Busqueda literal,
+  no semantica. No garantiza que se seleccione todo el contexto relevante.
+- contexto.zip (opcional): incluye Markdown completo, WebP e informes, no los
+  originales ni fragmentos alternativos. No esta cifrado. No reduce tokens por si
+  mismo; extrae el ZIP antes de utilizarlo si tu herramienta no lo admite.
+
+IMAGENES
+Economico: lado max. 768 px, WebP calidad 82.
+Equilibrado: lado max. 1536 px, WebP calidad 90 (por defecto).
+Alta precision: lado max. 2048 px, WebP sin perdida de compresion.
+No se amplian imagenes pequenas. Incluso el perfil sin perdida reduce resolucion
+si la imagen supera el limite; para texto pequeno conserva y usa el original.
+GIF/TIFF multipagina: se procesa solo el primer cuadro/pagina y se informa.
+Algunas imagenes pueden quedar mas grandes tras la conversion. Revisar informe.
+
+OCR LOCAL (OPCIONAL, REQUIERE TESSERACT)
+En PowerShell, para instalar el motor en Windows:
+    winget install -e --id UB-Mannheim.TesseractOCR
+Si el instalador permite elegir idiomas, inclui Spanish (spa) y English (eng).
+Reabri la aplicacion. Se busca tesseract.exe en PATH y ubicaciones habituales.
+Para verificar desde PowerShell (si esta en PATH): tesseract --list-langs
+Si falta spa: instrucciones oficiales y archivos de idioma:
+https://tesseract-ocr.github.io/tessdoc/Installation.html
+https://github.com/tesseract-ocr/tessdata_fast
+Copia spa.traineddata a la carpeta tessdata de tu instalacion de Tesseract,
+por ejemplo C:\Program Files\Tesseract-OCR\tessdata; puede requerir permisos.
+Sin Tesseract, las imagenes igual se optimizan; los PDF con texto se convierten.
+La app detecta paginas PDF con menos de 25 caracteres no blancos seleccionables,
+renderiza esas paginas a un maximo de 200 dpi (limitado por pixeles) y agrega OCR
+con numero de pagina. No aplica OCR a todas las imagenes embebidas ni a paginas
+con suficiente texto seleccionable. Para imagenes sueltas usa el original antes
+ de reducirlo. Si solo hay ingles, informa un aviso. No usa modelos de vision.
+El OCR puede confundir cifras, decimales y columnas. En particular, coteja
+resumenes bancarios, tablas y fechas con el PDF original. Si no se extrae texto,
+la app informa error o aviso; no inventa texto.
+
+TOKENS Y AHORRO
+Por defecto usa una estimacion sencilla de 1 token por 3.5 caracteres. Activa
+Tokens con tiktoken para contar el Markdown con el vocabulario o200k_base. La
+primera activacion puede descargar el vocabulario de OpenAI (no tus archivos).
+No se calculan tokens visuales ni el overhead de mensajes/agentes. El conteo
+real depende del modelo. Solo se compara el conteo original en texto UTF-8;
+para PDF/Word/imagenes no se inventa un conteo previo. Los bytes de salida
+principal incluyen Markdown y WebP, pero no fragmentos, informes ni metadatos.
+No envies a un agente el Markdown completo y sus fragmentos al mismo tiempo.
+La seleccion literal o los fragmentos pueden reducir contexto si se envian solo
+las partes necesarias. No se promete una reduccion fija de tokens.
+
+PRIVACIDAD
+La conversion convencional y el OCR se ejecutan localmente, sin configurar APIs,
+Azure ni servicios de IA. Las instalaciones y el vocabulario opcional requieren
+Internet. Los resultados, incluidos indices, ZIP y reportes, pueden contener datos
+sensibles; no estan cifrados. No uses carpetas sincronizadas si no queres que se
+sincronicen los resultados. No compartas resumenes bancarios sin revisarlos.
+
+LIMITACIONES
+PDF con tablas, imagenes y formatos complejos puede perder estructura; no es un
+reemplazo del original. No hay vision semantica, resumen generativo, vigilancia
+automatica de carpetas ni integracion directa con agentes en esta version.
+La opcion Detener cancela antes del siguiente archivo; el archivo activo puede
+seguir procesandose. Si hay problemas, abre el BAT desde una terminal para ver
+el error. El arrastre puede fallar si se ejecuta como administrador; usa botones.

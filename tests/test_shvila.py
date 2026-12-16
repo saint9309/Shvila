@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-import shbila as s
+import shvila as s
 from scripts import memoria as m
 
 class TestMemory(unittest.TestCase):
@@ -62,7 +62,7 @@ class TestGuards(unittest.TestCase):
             self.assertFalse(s.allowed(path))
 
     def test_public(self):
-        with patch.object(s,"require_account"),patch.object(s,"run",return_value='{"visibility":"PUBLIC","nameWithOwner":"demo/Shbila"}'):
+        with patch.object(s,"require_account"),patch.object(s,"run",return_value='{"visibility":"PUBLIC","nameWithOwner":"demo/Shvila"}'):
             with self.assertRaises(s.Stop):
                 s.verify("demo")
 

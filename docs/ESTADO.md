@@ -1,7 +1,8 @@
-# Shbila | Continuidad entre equipos
+# Shvila | Continuidad entre equipos
 
-**15 de diciembre de 2026 · Base v0.2**
+**15 de diciembre de 2026 · Base v0.2 · Shvila**
 
+- **Nombre vigente**. Shvila. El repositorio y las herramientas usan el mismo nombre. Para actualizar una copia anterior, consultá el README antes de inicializar otra bóveda.
 - **Decisión**. Una rama principal para el contexto técnico y una bóveda privada independiente. Una sola instancia de Hermes atenderá el canal personal cuando esté operativo el VPS.
 - **Verificación local**. Los ensayos de continuidad en copias temporales cubren ida y vuelta, cambios pendientes y divergencias. Se excluyeron proyectos independientes y sus documentos asociados.
 - **Preparado**. Instrucciones compartidas, dos skills, utilidades de Git y memoria, diagnóstico, referencias de Hermes y Obsidian, mentores, AI Context Optimizer y un flujo de n8n inactivo.

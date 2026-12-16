@@ -1,7 +1,7 @@
 # Hermes · separación de perfiles y contrato de configuración
 Versión documental 1.0 propuesta · 29/10/2026
 ## 0. Resultado y límites
-Referencia adaptada para Shbila. Complementa el diseño operativo de Mission Control.
+Referencia adaptada para Shvila. Complementa el diseño operativo de Mission Control.
 Define perfiles, permisos, memoria, handoffs, configuración verificable y pruebas. No configura la instalación ni acredita que los perfiles ya existan.
 Entorno indicado: Windows. No se presupone instalación nativa frente a WSL, versión, proveedor, modelo, rutas o interfaz Desktop/CLI. Inspeccionar instalación existente; no reinstalar ni repetir logins resueltos.
 Los nombres y políticas siguientes son propuestas de diseño. Los comandos de ejemplo proceden de documentación oficial; verificar ayuda y versión local antes de ejecutarlos.

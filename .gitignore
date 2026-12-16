@@ -4,8 +4,8 @@
 !/.gitattributes
 !/README.md
 !/AGENTS.md
-!/shbila.py
-!/shbila.cmd
+!/shvila.py
+!/shvila.cmd
 !/.agents/
 !/.agents/skills/
 !/.agents/skills/*/

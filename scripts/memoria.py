@@ -10,43 +10,43 @@ ROOT=Path(__file__).resolve().parents[1]
 AREAS=("entrada","identidad","objetivos","decisiones","ideas","reflexiones","proyectos","vida","finanzas","salud")
 
 def vault(base=None):
-    raw=base or os.getenv("SHBILA_VAULT")
+    raw=base or os.getenv("SHVILA_VAULT")
     if not raw or not Path(raw).is_absolute():
-        raise ValueError("Configurá SHBILA_VAULT con la ruta absoluta de tu bóveda personal.")
+        raise ValueError("Configurá SHVILA_VAULT con la ruta absoluta de tu bóveda personal.")
     parent=Path(raw).resolve()
     if parent==Path(parent.anchor) or parent==Path.home().resolve():
         raise ValueError("Elegí una carpeta específica.")
     if any(part.lower().startswith(("onedrive",".git",".codex",".hermes")) for part in parent.parts):
         raise ValueError("Elegí una ubicación privada fuera de OneDrive y de las carpetas de agentes.")
-    p=parent/"Shbila"
+    p=parent/"Shvila"
     if p.resolve()!=p or p.is_relative_to(ROOT) or ROOT.is_relative_to(p):
         raise ValueError("Separá la memoria del repo. No uses enlaces ni uniones.")
     if any((d/".git").exists() for d in [p,*p.parents]):
         raise ValueError("La memoria debe quedar fuera de cualquier repositorio Git.")
-    for name in [*AREAS,".shbila-local","Inicio.md"]:
+    for name in [*AREAS,".shvila-local","Inicio.md"]:
         child=p/name
         if child.resolve()!=child or child.is_symlink():
             raise ValueError("Se encontró una ruta redirigida. No se modificó la bóveda.")
     return p
 
 def init(p):
-    marker=p/".shbila-local"
+    marker=p/".shvila-local"
     if p.exists() and not marker.is_file() and any(p.iterdir()):
-        raise ValueError("Ya existe una carpeta Shbila con otros archivos. Elegí otra bóveda.")
+        raise ValueError("Ya existe una carpeta Shvila con otros archivos. Elegí otra bóveda.")
     p.mkdir(parents=True,exist_ok=True,mode=0o700)
     if not marker.exists():
-        marker.write_text("shbila-v1\n",encoding="utf8")
+        marker.write_text("shvila-v1\n",encoding="utf8")
     for area in AREAS:
         (p/area).mkdir(exist_ok=True,mode=0o700)
     if not (p/"Inicio.md").exists():
         with (p/"Inicio.md").open("x",encoding="utf8") as f:
-            f.write("# Shbila\n\nEsta es mi memoria personal. Guardo solo lo que elijo conservar.\n\n")
+            f.write("# Shvila\n\nEsta es mi memoria personal. Guardo solo lo que elijo conservar.\n\n")
             f.write("Las áreas son carpetas. Puedo editar, mover o eliminar las notas en Obsidian.\n\n")
             for name in AREAS:
                 f.write("- "+name.capitalize()+"\n")
 
 def require_init(p):
-    if not (p/".shbila-local").is_file():
+    if not (p/".shvila-local").is_file():
         raise ValueError("Primero usá init desde tu equipo personal.")
 
 def save(p,area,body,consent=False):
@@ -74,7 +74,7 @@ def find(p,term):
                 yield f.relative_to(p)
 
 def main():
-    parser=argparse.ArgumentParser(description="Shbila · notas locales en una bóveda personal")
+    parser=argparse.ArgumentParser(description="Shvila · notas locales en una bóveda personal")
     parser.add_argument("action",choices=["init","guardar","buscar"])
     parser.add_argument("--area",default="entrada",choices=AREAS)
     a=parser.parse_args()
@@ -101,5 +101,5 @@ if __name__=="__main__":
     try:
         main()
     except (ValueError,OSError,EOFError,KeyboardInterrupt) as exc:
-        print("Shbila ·",exc,file=sys.stderr)
+        print("Shvila ·",exc,file=sys.stderr)
         sys.exit(1)

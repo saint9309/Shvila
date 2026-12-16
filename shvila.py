@@ -1,4 +1,4 @@
-"""Shbila · herramientas de sincronización con revisión explícita."""
+"""Shvila · herramientas de sincronización con revisión explícita."""
 import argparse
 import json
 import os
@@ -27,9 +27,9 @@ def git(*args, **kwargs):
 
 def branch():
     if Path(git("rev-parse", "--show-toplevel")).resolve() != ROOT:
-        raise Stop("Abrí un clon independiente de Shbila.")
+        raise Stop("Abrí un clon independiente de Shvila.")
     if git("branch", "--show-current") != "main":
-        raise Stop("Los comandos de sincronización de Shbila operan sobre main.")
+        raise Stop("Los comandos de sincronización de Shvila operan sobre main.")
     if git("ls-files","-u"):
         raise Stop("Hay conflictos pendientes. Revisá git status.")
     for item in ["MERGE_HEAD","REBASE_HEAD","CHERRY_PICK_HEAD","rebase-merge","rebase-apply","BISECT_LOG"]:
@@ -42,7 +42,7 @@ def has_origin():
 def destination(owner):
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}",owner):
         raise Stop("Número o nombre de cuenta incorrecto.")
-    return owner+"/Shbila"
+    return owner+"/Shvila"
 
 def require_account(owner):
     if not shutil.which("gh"):
@@ -63,9 +63,9 @@ def validate_remote():
     if not has_origin():
         raise Stop("Sin origin. Usá conectar o publicar desde la PC personal.")
     urls=[git("remote","get-url","--all","origin"),git("remote","get-url","--push","--all","origin")]
-    m=re.fullmatch(r"(?:https://github\.com/|git@github\.com:)([a-zA-Z0-9-]+)/Shbila(?:\.git)?",urls[0],re.I)
+    m=re.fullmatch(r"(?:https://github\.com/|git@github\.com:)([a-zA-Z0-9-]+)/Shvila(?:\.git)?",urls[0],re.I)
     if not m or urls[0]!=urls[1]:
-        raise Stop("Origen no admitido. Verificá que la lectura y escritura apunten al mismo Shbila de GitHub.")
+        raise Stop("Origen no admitido. Verificá que la lectura y escritura apunten al mismo Shvila de GitHub.")
     verify(m.group(1))
 
 def clean():
@@ -119,7 +119,7 @@ def inspect_tree(rev="HEAD"):
             raise Stop("Lectura incompleta de Git.")
 
 def allowed(name):
-    fixed={".gitignore",".gitattributes","AGENTS.md","README.md","shbila.cmd","shbila.py",
+    fixed={".gitignore",".gitattributes","AGENTS.md","README.md","shvila.cmd","shvila.py",
            "workflows/telegram-referencia.json","tools/optimizer/LEEME.txt"}
     if name in fixed:
         return True
@@ -147,7 +147,7 @@ def check(name,content):
 def review_pending():
     branch()
     if git("diff","--cached","--name-only"):
-        raise Stop("Hay cambios preparados fuera de Shbila. Revisá git diff --cached.")
+        raise Stop("Hay cambios preparados fuera de Shvila. Revisá git diff --cached.")
     raw=git("diff","--name-only","-z","--no-renames").strip("\0")
     names=raw.split("\0") if raw else []
     for n in names:
@@ -164,7 +164,7 @@ def consent(word):
         raise Stop("Operación cancelada.")
 
 def identity():
-    return ["-c","user.name=Shbila","-c","user.email=shbila@localhost.invalid"]
+    return ["-c","user.name=Shvila","-c","user.email=shvila@localhost.invalid"]
 
 def save(push=False):
     names=review_pending()
@@ -181,7 +181,7 @@ def save(push=False):
         inspect_tree(tree)
         if git("diff","--name-only") or git("diff","--cached","--no-ext-diff")!=reviewed:
             raise Stop("El contenido cambió durante la revisión. Inspeccioná el índice.")
-        git(*identity(),"commit","-m","Shbila | Actualizar estado técnico y recursos")
+        git(*identity(),"commit","-m","Shvila | Actualizar estado técnico y recursos")
         print("Commit local guardado.")
     else:
         print("Sin cambios locales pendientes.")
@@ -208,7 +208,7 @@ def upload():
     git("push","-u","origin","HEAD:refs/heads/main")
     if git("ls-remote","--heads","origin","refs/heads/main").split()[0]!=here:
         raise Stop("No se confirmó la revisión remota. Revisá GitHub antes de volver a intentar.")
-    print("Shbila sincronizada y verificada en GitHub.")
+    print("Shvila sincronizada y verificada en GitHub.")
 
 def connect(owner,create):
     branch()
@@ -228,7 +228,7 @@ def connect(owner,create):
         upload()
 
 def status():
-    print("Shbila · carpeta",ROOT)
+    print("Shvila · carpeta",ROOT)
     print(git("status","--short","--branch"))
     print("Último commit",git("log","-1","--format=%h %s"))
     print("Origen configurado." if has_origin() else "Solo local. No hay sincronización remota.")
@@ -237,7 +237,7 @@ def status():
     print("La presencia en PATH no confirma que el servicio esté funcionando.")
 
 def main():
-    parser=argparse.ArgumentParser(description="Shbila · sincronización técnica")
+    parser=argparse.ArgumentParser(description="Shvila · sincronización técnica")
     sub=parser.add_subparsers(dest="cmd")
     for k in ["start","status","check","push"]:
         sub.add_parser(k)
@@ -271,5 +271,5 @@ if __name__=="__main__":
     try:
         main()
     except (Stop,OSError,ValueError,EOFError,KeyboardInterrupt) as error:
-        print("Shbila · detenido.",error,file=sys.stderr)
+        print("Shvila · detenido.",error,file=sys.stderr)
         sys.exit(1)

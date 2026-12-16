@@ -1,0 +1,217 @@
+{
+  "name": "Segundo Cerebro 02 - Telegram polling a Obsidian local",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "7402745c-b528-4c04-a49b-73ea136c1b98",
+      "name": "Cada minuto",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const state = $getWorkflowStaticData('global');\nconst last = Number.isSafeInteger(Number(state.lastUpdateId)) ? Number(state.lastUpdateId) : -1;\nreturn [{ json: { offset: last + 1 } }];"
+      },
+      "id": "0208ea7f-24c7-496e-ba18-af85147190d4",
+      "name": "Offset pendiente",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        380,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/getUpdates",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $json.offset }}"
+            },
+            {
+              "name": "limit",
+              "value": "100"
+            },
+            {
+              "name": "timeout",
+              "value": "0"
+            },
+            {
+              "name": "allowed_updates",
+              "value": "[\"message\"]"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "470dbfb3-de56-4f8d-9bce-34485a62037c",
+      "name": "Telegram getUpdates",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Procesar solamente mensajes privados del dueño del bot.\n// El offset se guarda entre ejecuciones PUBLICADAS solo si el flujo termina correctamente.\nconst allowed = String($env.ALLOWED_TELEGRAM_USER_ID ?? '').trim();\nif (!/^\\d+$/.test(allowed)) throw new Error('Configurar ALLOWED_TELEGRAM_USER_ID en .env y reiniciar n8n.');\nconst body = $input.first().json;\nif (body.ok !== true || !Array.isArray(body.result)) throw new Error('Respuesta getUpdates inesperada.');\nconst list = [...body.result].sort((a, b) => a.update_id - b.update_id);\nconst output = [];\nfor (const update of list) {\n  const m = update.message;\n  if (!m || m.chat?.type !== 'private' || String(m.from?.id) !== allowed) continue;\n  if (typeof m.text !== 'string' || !m.text.trim()) continue;\n  const raw = m.text; // Preservar espacios y saltos de linea originales.\n  if (raw.trim() === '/start') continue;\n  const dt = m.date ? new Date(Number(m.date) * 1000) : new Date();\n  if (Number.isNaN(dt.getTime())) continue;\n  const iso = dt.toISOString();\n  const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);\n  const day = /^\\d{4}-\\d{2}-\\d{2}$/.test(localDate) ? localDate : iso.slice(0, 10);\n  const noteId = `tg-${m.chat.id}-${m.message_id}`.replace(/[^\\w-]/g, '_');\n  const frontmatter = ['---', `id: ${JSON.stringify(noteId)}`, `capturado_en: ${JSON.stringify(iso)}`, 'fuente: telegram', 'tipo: captura', 'area: sin_clasificar', 'proyecto: \"\"', 'estado: sin_procesar', 'etiquetas: []', 'requiere_revision: true', '---'].join('\\n');\n  const noteBody = `${frontmatter}\\n# Captura ${day}\\n\\n## Texto original\\n\\n${raw}\\n`;\n  output.push({ json: { chatId: String(m.chat.id), noteId, notePath: `01_Entrada/${day}-${noteId}.md`, noteBody }, pairedItem: { item: 0 } });\n}\nif (list.length) {\n  const state = $getWorkflowStaticData('global');\n  const maxId = Math.max(...list.map(u => Number(u.update_id)).filter(Number.isSafeInteger));\n  if (Number.isSafeInteger(maxId)) state.lastUpdateId = maxId;\n}\nreturn output;"
+      },
+      "id": "3db2c0f7-1832-43db-a8d4-e4cbb866ed38",
+      "name": "Normalizar capturas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        870,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "noteBody",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "captura.md"
+        }
+      },
+      "id": "b1309858-d8f0-4fed-9583-c6dda193ca92",
+      "name": "Convertir a Markdown",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1110,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ '/vault/' + $('Normalizar capturas').item.json.notePath }}",
+        "dataPropertyName": "data",
+        "options": {
+          "append": false
+        }
+      },
+      "id": "a0d76011-d179-446c-969c-28a520066760",
+      "name": "Guardar en Obsidian",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Normalizar capturas').item.json.chatId }}",
+        "text": "={{ 'Guardado en Obsidian: ' + $('Normalizar capturas').item.json.notePath }}",
+        "additionalFields": {}
+      },
+      "id": "8d67fe17-a759-4527-84d4-f2b567855060",
+      "name": "Telegram confirmar",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1590,
+        320
+      ]
+    }
+  ],
+  "connections": {
+    "Cada minuto": {
+      "main": [
+        [
+          {
+            "node": "Offset pendiente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Offset pendiente": {
+      "main": [
+        [
+          {
+            "node": "Telegram getUpdates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram getUpdates": {
+      "main": [
+        [
+          {
+            "node": "Normalizar capturas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar capturas": {
+      "main": [
+        [
+          {
+            "node": "Convertir a Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convertir a Markdown": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Obsidian",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar en Obsidian": {
+      "main": [
+        [
+          {
+            "node": "Telegram confirmar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Argentina/Buenos_Aires"
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}

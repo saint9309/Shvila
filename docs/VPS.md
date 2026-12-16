@@ -1,4 +1,4 @@
-# Shbila | Preparación del VPS
+# Shvila | Preparación del VPS
 
 **Ventana propuesta** · 19 y 20 de diciembre de 2026. Esta guía no contrata recursos ni activa servicios.
 
@@ -16,13 +16,13 @@ Para una primera prueba con inferencia y voz por API, empezaría con Linux x86-6
 
 1. Elegir una distribución Linux mantenida, usuario sin privilegios de administrador para el agente, acceso de administración con clave SSH y acceso privado a las interfaces. Verificar un segundo acceso antes de modificar la autenticación. No publicar paneles, bases ni el editor de n8n en Internet.
 2. Instalar Git y Python 3.11 o posterior con el sistema de paquetes de la distribución. Copiar la versión técnica revisada mediante un clon con acceso de solo lectura o transferir el paquete e inicializarlo con `python3 preparar.py`. No hace falta una sesión de GitHub con permisos de escritura en el VPS.
-3. Ejecutar desde el clon `python3 scripts/diagnostico.py`, `python3 shbila.py check` y `python3 -B -m unittest discover -s tests`. El servidor usa una revisión conocida. Para actualizarlo desde un remoto de solo lectura, revisar el origen y usar `git pull --ff-only` sobre main limpia. No habilitar actualizaciones automáticas de instrucciones.
+3. Ejecutar desde el clon `python3 scripts/diagnostico.py`, `python3 shvila.py check` y `python3 -B -m unittest discover -s tests`. El servidor usa una revisión conocida. Para actualizarlo desde un remoto de solo lectura, revisar el origen y usar `git pull --ff-only` sobre main limpia. No habilitar actualizaciones automáticas de instrucciones.
 4. Instalar Hermes según su documentación oficial. Verificar la versión y el perfil. Configurar las credenciales en el propio servidor por un canal privado. No copiar el directorio completo de un agente que esté en ejecución.
 5. Para una sesión de terminal, iniciar Hermes dentro de la raíz del clon. Para el gateway, integrar este ajuste en el perfil correcto y sustituir la ruta por la real. Conservar las demás claves existentes.
 
 ```yaml
 terminal:
-  cwd: /home/shbila/Shbila
+  cwd: /home/shvila/Shvila
 ```
 
 6. Revisar las dos skills y ejecutar `hermes skills trust` desde el clon si la versión instalada lo admite. Verificar que el agente pueda leer ESTADO.md. Comprobar posibles instrucciones de mayor prioridad, como .hermes.md. El VPS no necesita datos personales para esta prueba.

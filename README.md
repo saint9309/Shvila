@@ -1,8 +1,8 @@
-# Shbila
+# Shvila
 
 Contexto técnico compartido entre Codex y Hermes. La memoria personal permanece en una bóveda aparte.
 
-**Primera lectura** · [Estado actual](docs/ESTADO.md) · [Checkpoint 1.2](docs/Shbila_Checkpoint_v1.2.md) · [Preparación del VPS](docs/VPS.md)
+**Primera lectura** · [Estado actual](docs/ESTADO.md) · [Checkpoint 1.2](docs/Shvila_Checkpoint_v1.2.md) · [Preparación del VPS](docs/VPS.md)
 
 ## Empezar en casa
 
@@ -11,45 +11,59 @@ Requisitos del núcleo · [Git](https://git-scm.com/downloads), [Python 3.11 o p
 Abrí PowerShell en esta carpeta y ejecutá lo siguiente.
 
 ```powershell
-.\shbila.cmd status
-.\shbila.cmd check
+.\shvila.cmd status
+.\shvila.cmd check
 python scripts/diagnostico.py
-.\shbila.cmd start
+.\shvila.cmd start
 ```
 
-En Linux reemplazá `.\shbila.cmd` por `python3 shbila.py`. Si un equipo está administrado por una organización, usá únicamente las herramientas y cuentas permitidas en él. La configuración inicial de la memoria se hace en el equipo personal.
+En Linux reemplazá `.\shvila.cmd` por `python3 shvila.py`. Si un equipo está administrado por una organización, usá únicamente las herramientas y cuentas permitidas en él. La configuración inicial de la memoria se hace en el equipo personal.
 
 ## Conectar las dos PC
 
-El origen es [saint9309/Shbila](https://github.com/saint9309/Shbila), rama principal `main`. En cada equipo autorizado, abrí una terminal en una carpeta local fuera de OneDrive. Verificá primero `gh auth status`. Si falta tu sesión personal, usá `gh auth login --hostname github.com` y elegí HTTPS. Después cloná una sola vez.
+El origen es [saint9309/Shvila](https://github.com/saint9309/Shvila), rama principal `main`. En cada equipo autorizado, abrí una terminal en una carpeta local fuera de OneDrive. Verificá primero `gh auth status`. Si falta tu sesión personal, usá `gh auth login --hostname github.com` y elegí HTTPS. Después cloná una sola vez.
 
 ```powershell
-gh repo clone saint9309/Shbila
-Set-Location .\Shbila
+gh repo clone saint9309/Shvila
+Set-Location .\Shvila
 git remote -v
-.\shbila.cmd check
-.\shbila.cmd start
+.\shvila.cmd check
+.\shvila.cmd start
 ```
 
 Si ya tenés el clon, entrá en él directamente. Evitá inicializar una nueva historia local, reutilizar un paquete anterior o compartir credenciales entre equipos. Las sesiones de GitHub CLI se configuran por separado. Si Git necesita autenticación HTTPS, podés usar `gh auth setup-git --hostname github.com` desde tu PC personal.
 
+## Si ya usabas la versión anterior
+
+Si tu copia es un clon de este mismo repo, comprobá que estés en la rama main y que no haya cambios locales sin guardar. Conservá el historial y actualizá el origen antes de usar el comando nuevo. Para un clon por HTTPS usá lo siguiente.
+
+```powershell
+git remote set-url origin https://github.com/saint9309/Shvila.git
+git pull --ff-only
+.\shvila.cmd check
+```
+
+Si usás SSH, la dirección es `git@github.com:saint9309/Shvila.git`. Si la copia proviene del primer paquete local con una historia independiente, cloná el repo en otra carpeta y revisá las diferencias antes de trasladar cambios propios.
+
+**Si ya tenías notas**, hacé una copia privada antes de cambiar nombres. Dentro de tu bóveda, renombrá la carpeta del proyecto como `Shvila` y su marcador oculto anterior como `.shvila-local`. Conservá las notas. Configurá `SHVILA_VAULT` con la carpeta que contiene a Shvila. Probá la búsqueda de una nota conocida antes de crear otras. Si ya existen ambas carpetas, comparalas primero sin sobrescribirlas.
+
 ## Una sesión de trabajo
 
-1. Ejecutá `.\shbila.cmd start`. Con origin configurado, valida el destino y solo acepta una actualización lineal sobre main limpia. Sin origin lee el estado local.
-2. Abrí Codex en la carpeta Shbila o iniciá Hermes desde ella. Pedile «Leé el estado de Shbila y decime dónde quedamos». Revisá las skills y usá `hermes skills trust` en versiones compatibles para habilitarlas en ese clon. No reemplaces la configuración global de ninguno de los agentes.
-3. Actualizá docs/ESTADO.md con los avances útiles. `.\shbila.cmd save` muestra el diff y crea un commit local tras confirmación. `.\shbila.cmd save --push` agrega la subida revisada. Para subir commits ya guardados, usá `.\shbila.cmd push`. Los commits de la utilidad usan una identidad técnica local.
+1. Ejecutá `.\shvila.cmd start`. Con origin configurado, valida el destino y solo acepta una actualización lineal sobre main limpia. Sin origin lee el estado local.
+2. Abrí Codex en la carpeta Shvila o iniciá Hermes desde ella. Pedile «Leé el estado de Shvila y decime dónde quedamos». Revisá las skills y usá `hermes skills trust` en versiones compatibles para habilitarlas en ese clon. No reemplaces la configuración global de ninguno de los agentes.
+3. Actualizá docs/ESTADO.md con los avances útiles. `.\shvila.cmd save` muestra el diff y crea un commit local tras confirmación. `.\shvila.cmd save --push` agrega la subida revisada. Para subir commits ya guardados, usá `.\shvila.cmd push`. Los commits de la utilidad usan una identidad técnica local.
 4. Antes de cambiar de PC, verificá que la subida haya terminado. En la otra PC ejecutá start y compará el último identificador con status. No se sincronizan conversaciones, credenciales, versiones de programas ni notas privadas.
 
-La utilidad trabaja con archivos técnicos ya versionados. Para agregar una ruta nueva hay que revisar el contenido y las reglas de .gitignore y shbila.py. No se agregan directorios enteros por comodidad. Los controles por patrones pueden no detectar todos los datos sensibles. La revisión humana sigue siendo necesaria.
+La utilidad trabaja con archivos técnicos ya versionados. Para agregar una ruta nueva hay que revisar el contenido y las reglas de .gitignore y shvila.py. No se agregan directorios enteros por comodidad. Los controles por patrones pueden no detectar todos los datos sensibles. La revisión humana sigue siendo necesaria.
 
 **Si ambas PC editaron el mismo archivo**, conservá los cambios locales y revisá `git log --graph --all --oneline`. La utilidad detiene la operación si las ramas divergieron. Prepará la conciliación en una rama aparte. Evitá reset destructivo y force push.
 
 ## Obsidian en el equipo personal
 
-Usá una ruta absoluta de tu bóveda existente o una nueva. El ejemplo crea una subcarpeta Shbila en una bóveda independiente bajo tu perfil. La variable dura solo en la sesión actual. Usá siempre la misma ruta para recuperar las notas. Revisá la ubicación con el explorador antes de confirmar.
+Usá una ruta absoluta de tu bóveda existente o una nueva. El ejemplo crea una subcarpeta Shvila en una bóveda independiente bajo tu perfil. La variable dura solo en la sesión actual. Usá siempre la misma ruta para recuperar las notas. Revisá la ubicación con el explorador antes de confirmar.
 
 ```powershell
-$env:SHBILA_VAULT = Join-Path $HOME "BovedaPersonal"
+$env:SHVILA_VAULT = Join-Path $HOME "BovedaPersonal"
 python scripts/memoria.py init
 python scripts/memoria.py guardar --area ideas
 python scripts/memoria.py buscar

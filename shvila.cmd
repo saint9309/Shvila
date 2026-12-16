@@ -3,8 +3,8 @@ setlocal
 cd /d "%~dp0"
 where python >nul 2>&1
 if errorlevel 1 (
-  py -3 -I -B shbila.py %*
+  py -3 -I -B shvila.py %*
 ) else (
-  python -I -B shbila.py %*
+  python -I -B shvila.py %*
 )
 exit /b %errorlevel%

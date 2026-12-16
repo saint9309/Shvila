@@ -1,14 +1,14 @@
-# Shbila | Checkpoint de producto
+# Shvila | Checkpoint de producto
 
 **Versión 1.2 · 15 de diciembre de 2026**  
-**Nombre elegido** · Shbila  
+**Nombre elegido** · Shvila  
 **Estado** · Base técnica local y preparación para VPS. Validación de voz pendiente.
 
 > La tecnología al servicio de tu vida, no tu vida al servicio de la tecnología.
 
 ## Propósito
 
-Shbila es un asistente de reflexión y un segundo cerebro personal. Permite contar algo desde Android, elegir qué conservar y volver a encontrarlo después. Una experiencia puede quedar como recuerdo sin convertirse en tarea, métrica o proyecto. El segundo objetivo es practicar diseño de agentes y desarrollo guiado por especificaciones con un caso real.
+Shvila es un asistente de reflexión y un segundo cerebro personal. Permite contar algo desde Android, elegir qué conservar y volver a encontrarlo después. Una experiencia puede quedar como recuerdo sin convertirse en tarea, métrica o proyecto. El segundo objetivo es practicar diseño de agentes y desarrollo guiado por especificaciones con un caso real.
 
 ## Decisiones vigentes
 

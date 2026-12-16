@@ -1,6 +1,6 @@
 ---
-name: shbila-memoria
-description: Registrar o recuperar una nota personal en Shbila cuando el usuario lo solicita expresamente desde un entorno personal.
+name: shvila-memoria
+description: Registrar o recuperar una nota personal en Shvila cuando el usuario lo solicita expresamente desde un entorno personal.
 ---
 
 1. Verificá que sea la PC personal o el servidor autorizado para esa memoria. En una PC de trabajo no abras la bóveda ni reproduzcas notas.

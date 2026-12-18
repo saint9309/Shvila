@@ -13,7 +13,7 @@ Shvila es un asistente de reflexión y un segundo cerebro personal. Permite cont
 ## Decisiones vigentes
 
 1. Codex y Hermes trabajan con reglas comunes en AGENTS.md, habilidades del proyecto y un registro técnico breve. La sesión de chat de cada aplicación es independiente.
-2. Los procedimientos y el código viven en un único repositorio Git privado. El contexto privado abarca identidad, objetivos, decisiones, ideas, reflexiones, proyectos, vida personal, finanzas y salud. El usuario decide qué categorías llenar.
+2. El código de referencia es público. La sincronización de trabajo entre equipos requiere un origen independiente y privado. El contexto privado abarca identidad, objetivos, decisiones, ideas, reflexiones, proyectos, vida personal, finanzas y salud. El usuario decide qué categorías llenar.
 3. La bóveda personal se mantiene fuera de Git y de equipos administrados por terceros. El asistente solicita permiso antes de escribir. Los datos sensibles requieren confirmar el texto exacto.
 4. El equipo personal conserva la instalación actual durante la transición. Para el uso continuo se prevé una única instancia de Hermes en un VPS, con el equipo personal como alternativa de recuperación. Se habilitará cada integración por separado.
 5. Los datos privados permanecen inicialmente en casa. Una vez configurado el servidor se podrá elegir una carpeta acotada de capturas autorizadas disponible con la PC apagada. Trasladar la bóveda completa requiere otra decisión.
